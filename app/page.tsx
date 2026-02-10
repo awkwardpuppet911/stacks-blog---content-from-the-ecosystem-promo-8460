@@ -1,58 +1,81 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'framer-motion';
+"use client";
+
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { 
-  Layers, 
-  Zap, 
-  ShieldCheck, 
-  Cpu, 
-  ChevronRight, 
+  ArrowRight, 
   Menu, 
   X, 
-  ExternalLink, 
+  Zap, 
+  Layers, 
+  Cpu, 
+  Globe, 
+  ChevronRight, 
+  Search, 
   Github, 
   Twitter, 
-  Globe,
-  ArrowUpRight,
-  Code2,
-  Database,
-  Lock
+  ExternalLink,
+  Bitcoin
 } from 'lucide-react';
+
+const CATEGORIES = ["All", "Ecosystem", "Engineering", "Community", "Staking", "DeFi"];
+
+const BLOG_POSTS = [
+  {
+    id: 1,
+    title: "Nakamoto Release: The Next Evolution of Bitcoin L2",
+    excerpt: "Exploring the technical architecture behind the fastest Stacks update yet, bringing sub-second blocks to Bitcoin.",
+    category: "Engineering",
+    date: "Oct 24, 2023",
+    image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&q=80&w=800",
+    author: "Muneeb Ali"
+  },
+  {
+    id: 2,
+    title: "The Rise of sBTC: Trustless Bitcoin on Stacks",
+    excerpt: "How sBTC unlocks $1T in Bitcoin liquidity for decentralized applications without compromising on security.",
+    category: "Ecosystem",
+    date: "Oct 12, 2023",
+    image: "https://images.unsplash.com/photo-1640344799825-306764835695?auto=format&fit=crop&q=80&w=800",
+    author: "Stacks Foundation"
+  },
+  {
+    id: 3,
+    title: "Building the Future of Bitcoin DeFi",
+    excerpt: "A deep dive into the projects building lending protocols, DEXs, and stablecoins on the leading L2.",
+    category: "DeFi",
+    date: "Sep 28, 2023",
+    image: "https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&q=80&w=800",
+    author: "Stacks Ecosystem"
+  }
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Ecosystem', href: '#' },
-    { name: 'Developers', href: '#' },
-    { name: 'sBTC', href: '#' },
-    { name: 'Governance', href: '#' },
-  ];
-
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-black/80 backdrop-blur-xl border-b border-white/10 py-3' : 'bg-transparent py-6'}`}>
+    <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-black/80 backdrop-blur-xl border-b border-violet-500/20 py-4' : 'bg-transparent py-6'}`}>
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-        <div className="flex items-center gap-2">
-          <div className="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center shadow-[0_0_20px_rgba(79,70,229,0.4)]">
+        <div className="flex items-center gap-2 group cursor-pointer">
+          <div className="w-10 h-10 bg-gradient-to-br from-violet-600 to-orange-500 rounded-lg flex items-center justify-center rotate-3 group-hover:rotate-12 transition-transform">
             <Layers className="text-white w-6 h-6" />
           </div>
-          <span className="text-2xl font-black tracking-tighter text-white">STACKS</span>
+          <span className="text-2xl font-black tracking-tighter text-white">STACKS <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-orange-400">BLOG</span></span>
         </div>
 
         <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a key={link.name} href={link.href} className="text-sm font-medium text-gray-400 hover:text-white transition-colors">
-              {link.name}
-            </a>
+          {["Ecosystem", "Developers", "Learn", "Events"].map((item) => (
+            <a key={item} href="#" className="text-sm font-medium text-zinc-400 hover:text-violet-400 transition-colors uppercase tracking-widest">{item}</a>
           ))}
-          <button className="px-5 py-2 bg-white text-black font-bold rounded-full hover:bg-indigo-500 hover:text-white transition-all duration-300 transform hover:scale-105">
-            Launch App
+          <button className="px-5 py-2 bg-white text-black font-bold rounded-full hover:bg-orange-500 hover:text-white transition-all transform hover:scale-105 active:scale-95">
+            LAUNCH APP
           </button>
         </div>
 
@@ -64,21 +87,15 @@ const Navbar = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div 
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-black border-b border-white/10 overflow-hidden"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="absolute top-full left-0 w-full bg-black border-b border-violet-500/20 p-6 flex flex-col gap-6 md:hidden"
           >
-            <div className="flex flex-col p-6 gap-4">
-              {navLinks.map((link) => (
-                <a key={link.name} href={link.href} className="text-xl font-bold text-gray-300 hover:text-indigo-400">
-                  {link.name}
-                </a>
-              ))}
-              <button className="w-full py-4 bg-indigo-600 text-white font-bold rounded-xl mt-4">
-                Get Started
-              </button>
-            </div>
+            {["Ecosystem", "Developers", "Learn", "Events"].map((item) => (
+              <a key={item} href="#" className="text-lg font-bold text-white">{item}</a>
+            ))}
+            <button className="w-full py-4 bg-violet-600 text-white font-bold rounded-xl">GET STARTED</button>
           </motion.div>
         )}
       </AnimatePresence>
@@ -86,329 +103,683 @@ const Navbar = () => {
   );
 };
 
-const Hero = () => {
-  const { scrollY } = useScroll();
-  const y1 = useTransform(scrollY, [0, 500], [0, 200]);
-  
+const CyberCard = ({ post, index }: { post: typeof BLOG_POSTS[0], index: number }) => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-indigo-600/20 blur-[120px] rounded-full" />
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-600/10 blur-[100px] rounded-full" />
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150 pointer-events-none" />
-        <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0)', backgroundSize: '40px 40px' }} />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <span className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-[0.2em] uppercase bg-white/5 border border-white/10 rounded-full text-indigo-400 backdrop-blur-md">
-            The Bitcoin Layer for Smart Contracts
-          </span>
-          <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-white tracking-tighter leading-[0.9] mb-8">
-            ACTIVATE <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-500">
-              BITCOIN
-            </span>
-          </h1>
-          <p className="max-w-2xl mx-auto text-lg md:text-xl text-gray-400 mb-10 leading-relaxed">
-            Build apps and smart contracts that use Bitcoin as a secure base layer. Stacks extends Bitcoin with programmable power.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <button className="group relative px-8 py-4 bg-white text-black font-black rounded-full overflow-hidden transition-all hover:scale-105 active:scale-95">
-              <span className="relative z-10 flex items-center gap-2">
-                Start Building <ChevronRight size={18} />
-              </span>
-            </button>
-            <button className="px-8 py-4 bg-transparent text-white font-bold border border-white/20 rounded-full hover:bg-white/5 transition-all">
-              Explore Ecosystem
-            </button>
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1 }}
+      className="group relative"
+    >
+      <div className="absolute -inset-0.5 bg-gradient-to-r from-violet-600 to-orange-600 rounded-2xl blur opacity-20 group-hover:opacity-100 transition duration-500"></div>
+      <div className="relative bg-zinc-950 rounded-2xl overflow-hidden border border-white/10 h-full flex flex-col">
+        <div className="relative h-56 overflow-hidden">
+          <img 
+            src={post.image} 
+            alt={post.title}
+            className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+          />
+          <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
+            <span className="text-xs font-bold text-violet-400 uppercase tracking-widest">{post.category}</span>
           </div>
-        </motion.div>
-
-        <motion.div 
-          style={{ y: y1 }}
-          className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 opacity-50"
-        >
-          {[
-            { label: 'Total Value Locked', val: '$1.2B+' },
-            { label: 'Wallets Created', val: '850K+' },
-            { label: 'Smart Contracts', val: '12K+' },
-            { label: 'Bitcoin Secured', val: '21M' },
-          ].map((stat, i) => (
-            <div key={i} className="text-center p-4 rounded-2xl border border-white/5 bg-white/5">
-              <div className="text-2xl font-black text-white">{stat.val}</div>
-              <div className="text-[10px] uppercase tracking-widest text-gray-500 font-bold mt-1">{stat.label}</div>
-            </div>
-          ))}
-        </motion.div>
+        </div>
+        
+        <div className="p-6 flex-grow flex flex-col">
+          <div className="flex items-center gap-2 text-zinc-500 text-xs mb-3 font-medium">
+            <span className="text-orange-500/80"># {post.author}</span>
+            <span>•</span>
+            <span>{post.date}</span>
+          </div>
+          <h3 className="text-xl font-bold text-white mb-3 group-hover:text-violet-400 transition-colors leading-tight">
+            {post.title}
+          </h3>
+          <p className="text-zinc-400 text-sm mb-6 line-clamp-3">
+            {post.excerpt}
+          </p>
+          <div className="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
+            <span className="text-xs font-black text-white group-hover:tracking-widest transition-all">READ MORE</span>
+            <ArrowRight className="w-4 h-4 text-violet-500 group-hover:translate-x-2 transition-transform" />
+          </div>
+        </div>
       </div>
-    </section>
+    </motion.div>
   );
 };
 
-const FeatureCard = ({ icon: Icon, title, desc }: { icon: any, title: string, desc: string }) => (
-  <motion.div 
-    whileHover={{ y: -10 }}
-    className="p-8 rounded-3xl bg-neutral-900/50 border border-white/5 hover:border-indigo-500/50 transition-all group relative overflow-hidden"
-  >
-    <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-100 transition-opacity">
-      <ArrowUpRight className="text-indigo-400" />
-    </div>
-    <div className="w-14 h-14 bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-      <Icon className="text-indigo-400 w-7 h-7" />
-    </div>
-    <h3 className="text-2xl font-bold text-white mb-4">{title}</h3>
-    <p className="text-gray-400 leading-relaxed">{desc}</p>
-  </motion.div>
+const GridPattern = () => (
+  <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none" 
+    style={{ backgroundImage: `radial-gradient(#8b5cf6 1px, transparent 1px)`, backgroundSize: '40px 40px' }}>
+  </div>
 );
 
-const Features = () => {
-  return (
-    <section className="py-24 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
-          <div className="max-w-2xl">
-            <h2 className="text-4xl md:text-5xl font-black text-white mb-6">WHY BUILD ON STACKS?</h2>
-            <p className="text-gray-400 text-lg">Unleash the $1 Trillion Bitcoin economy with the security of the world's most robust blockchain.</p>
-          </div>
-          <button className="text-indigo-400 font-bold flex items-center gap-2 hover:gap-4 transition-all">
-            Read Whitepaper <ChevronRight size={20} />
-          </button>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          <FeatureCard 
-            icon={ShieldCheck}
-            title="Bitcoin Security"
-            desc="Stacks settlements are visible on the Bitcoin blockchain, providing the ultimate layer of finality and security."
-          />
-          <FeatureCard 
-            icon={Code2}
-            title="Clarity Smart Contracts"
-            desc="A decidable language that allows you to know exactly what a contract will do before it's even executed."
-          />
-          <FeatureCard 
-            icon={Zap}
-            title="Fast Transactions"
-            desc="Get the best of both worlds: Bitcoin security with 5-second transaction speeds through Nakamoto release."
-          />
-          <FeatureCard 
-            icon={Database}
-            title="sBTC Implementation"
-            desc="A decentralized 1:1 Bitcoin-backed asset that enables trustless BTC movement into the Stacks L2."
-          />
-          <FeatureCard 
-            icon={Lock}
-            title="PoX Consensus"
-            desc="Proof-of-Transfer connects two blockchains, using Bitcoin as a resource to secure the Stacks network."
-          />
-          <FeatureCard 
-            icon={Cpu}
-            title="Scalable Apps"
-            desc="Built for DeFi, NFTs, and DAOs. Scale your vision without compromising on Bitcoin's core principles."
-          />
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const CodeSection = () => {
-  return (
-    <section className="py-24 bg-black">
-      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
-        <div>
-          <h2 className="text-4xl md:text-6xl font-black text-white mb-8 tracking-tighter">
-            DEVELOPER <br />FIRST NATIVE
-          </h2>
-          <div className="space-y-6">
-            {[
-              "Directly read Bitcoin state in your contracts",
-              "Subnet scaling for high-throughput apps",
-              "Microblocks for low-latency performance",
-              "Industry-leading developer tooling & SDKs"
-            ].map((item, i) => (
-              <div key={i} className="flex items-center gap-4 text-gray-300">
-                <div className="w-2 h-2 rounded-full bg-indigo-500" />
-                <span className="text-lg font-medium">{item}</span>
-              </div>
-            ))}
-          </div>
-          <button className="mt-10 px-8 py-4 bg-indigo-600 rounded-2xl font-bold text-white hover:bg-indigo-500 transition-all flex items-center gap-3">
-            <Github size={20} /> View on GitHub
-          </button>
-        </div>
-        
-        <div className="relative group">
-          <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-3xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
-          <div className="relative bg-[#0d1117] rounded-3xl border border-white/10 p-1 overflow-hidden">
-            <div className="bg-[#161b22] px-6 py-4 border-b border-white/5 flex items-center justify-between">
-              <div className="flex gap-2">
-                <div className="w-3 h-3 rounded-full bg-red-500/50" />
-                <div className="w-3 h-3 rounded-full bg-yellow-500/50" />
-                <div className="w-3 h-3 rounded-full bg-green-500/50" />
-              </div>
-              <span className="text-xs font-mono text-gray-500">contract.clar</span>
-            </div>
-            <pre className="p-8 text-sm md:text-base font-mono leading-relaxed overflow-x-auto">
-              <code className="text-gray-300">
-                <span className="text-purple-400">;; Simple Clarity Contract</span><br />
-                <span className="text-indigo-400">(define-public</span> (mint-tokens (amount uint))<br />
-                &nbsp;&nbsp;<span className="text-indigo-400">(begin</span><br />
-                &nbsp;&nbsp;&nbsp;&nbsp;<span className="text-gray-500">;; Security check</span><br />
-                &nbsp;&nbsp;&nbsp;&nbsp;<span className="text-indigo-400">(asserts!</span> (is-eq tx-sender contract-owner) (err u403))<br />
-                &nbsp;&nbsp;&nbsp;&nbsp;<span className="text-indigo-400">(ft-mint?</span> stx-token amount tx-sender)<br />
-                &nbsp;&nbsp;<span className="text-indigo-400">)</span><br />
-                <span className="text-indigo-400">)</span>
-              </code>
-            </pre>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const Footer = () => (
-  <footer className="pt-24 pb-12 border-t border-white/10 bg-black">
-    <div className="max-w-7xl mx-auto px-6">
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-12 mb-16">
-        <div className="col-span-2">
-          <div className="flex items-center gap-2 mb-6">
-            <div className="w-8 h-8 bg-indigo-600 rounded flex items-center justify-center">
-              <Layers className="text-white w-5 h-5" />
-            </div>
-            <span className="text-xl font-black text-white">STACKS</span>
-          </div>
-          <p className="text-gray-500 max-w-xs mb-8">
-            The leading Bitcoin L2 for smart contracts, apps, and DeFi. Activating the Bitcoin economy.
-          </p>
-          <div className="flex gap-4">
-            <Twitter className="text-gray-400 hover:text-white cursor-pointer" />
-            <Github className="text-gray-400 hover:text-white cursor-pointer" />
-            <Globe className="text-gray-400 hover:text-white cursor-pointer" />
-          </div>
-        </div>
-        
-        <div>
-          <h4 className="text-white font-bold mb-6 text-sm uppercase tracking-widest">Protocol</h4>
-          <ul className="space-y-4 text-gray-500 text-sm">
-            <li className="hover:text-indigo-400 cursor-pointer">Whitepaper</li>
-            <li className="hover:text-indigo-400 cursor-pointer">Roadmap</li>
-            <li className="hover:text-indigo-400 cursor-pointer">sBTC</li>
-            <li className="hover:text-indigo-400 cursor-pointer">Clarity</li>
-          </ul>
-        </div>
-        
-        <div>
-          <h4 className="text-white font-bold mb-6 text-sm uppercase tracking-widest">Ecosystem</h4>
-          <ul className="space-y-4 text-gray-500 text-sm">
-            <li className="hover:text-indigo-400 cursor-pointer">Explore Apps</li>
-            <li className="hover:text-indigo-400 cursor-pointer">Stacks Wallet</li>
-            <li className="hover:text-indigo-400 cursor-pointer">Bitcoin L2s</li>
-            <li className="hover:text-indigo-400 cursor-pointer">Grants</li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="text-white font-bold mb-6 text-sm uppercase tracking-widest">Developers</h4>
-          <ul className="space-y-4 text-gray-500 text-sm">
-            <li className="hover:text-indigo-400 cursor-pointer">Documentation</li>
-            <li className="hover:text-indigo-400 cursor-pointer">Stacking</li>
-            <li className="hover:text-indigo-400 cursor-pointer">Explorer</li>
-            <li className="hover:text-indigo-400 cursor-pointer">API</li>
-          </ul>
-        </div>
-      </div>
-      
-      <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-        <p className="text-gray-600 text-xs">© 2024 Stacks Open Internet Foundation. All rights reserved.</p>
-        <div className="flex gap-8 text-xs text-gray-600 font-medium">
-          <span className="hover:text-white cursor-pointer">Privacy Policy</span>
-          <span className="hover:text-white cursor-pointer">Terms of Service</span>
-          <span className="hover:text-white cursor-pointer">Cookie Policy</span>
-        </div>
-      </div>
-    </div>
-  </footer>
-);
-
-export default function StacksPromoPage() {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    document.documentElement.style.scrollBehavior = 'smooth';
-  }, []);
-
-  if (!mounted) return null;
+export default function StacksBlogPage() {
+  const [activeCategory, setActiveCategory] = useState("All");
 
   return (
-    <main className="bg-black text-white selection:bg-indigo-500 selection:text-white antialiased font-sans">
+    <div className="min-h-screen bg-zinc-950 text-white selection:bg-violet-500/30 font-sans overflow-x-hidden">
       <Navbar />
-      <Hero />
       
-      <section className="py-20 bg-gradient-to-b from-black to-neutral-900/20">
-        <div className="max-w-7xl mx-auto px-6 overflow-hidden">
-          <div className="flex whitespace-nowrap gap-12 opacity-20 hover:opacity-100 transition-opacity">
-            {[1, 2, 3].map((set) => (
-              <div key={set} className="flex gap-12 animate-scroll items-center">
-                <span className="text-5xl font-black">BITCOIN NATIVE</span>
-                <span className="text-5xl font-outline-2 text-transparent">L2 SOLUTION</span>
-                <span className="text-5xl font-black">SMART CONTRACTS</span>
-                <span className="text-5xl font-outline-2 text-transparent">DEFI ON BTC</span>
-                <span className="text-5xl font-black">sBTC RELEASE</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Hero Section */}
+      <section className="relative pt-32 pb-20 px-6 overflow-hidden">
+        <GridPattern />
+        
+        {/* Ambient Glows */}
+        <div className="absolute top-0 -left-20 w-[500px] h-[500px] bg-violet-600/20 blur-[120px] rounded-full"></div>
+        <div className="absolute bottom-0 -right-20 w-[500px] h-[500px] bg-orange-600/10 blur-[120px] rounded-full"></div>
 
-      <Features />
-      <CodeSection />
-
-      <section className="py-32 relative">
-        <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
+        <div className="max-w-7xl mx-auto relative z-10">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="p-12 md:p-20 rounded-[4rem] bg-gradient-to-br from-indigo-900/40 via-purple-900/20 to-transparent border border-white/10"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="flex flex-col items-center text-center mb-16"
           >
-            <h2 className="text-4xl md:text-6xl font-black mb-8">Ready to evolve Bitcoin?</h2>
-            <p className="text-xl text-gray-400 mb-12">Join thousands of developers building the future of finance on the most secure foundation.</p>
-            <div className="flex flex-col sm:flex-row gap-6 justify-center">
-              <button className="px-10 py-5 bg-white text-black font-black rounded-2xl text-lg hover:scale-105 transition-transform">
-                Get API Keys
-              </button>
-              <button className="px-10 py-5 bg-white/5 border border-white/20 text-white font-black rounded-2xl text-lg hover:bg-white/10 transition-colors">
-                Join Discord
-              </button>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 backdrop-blur-md">
+              <Bitcoin className="w-4 h-4 text-orange-500" />
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-300">The Premier Bitcoin L2</span>
+            </div>
+            
+            <h1 className="text-5xl md:text-8xl font-black mb-8 tracking-tighter leading-[0.9]">
+              INSIGHTS FROM THE <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-500 via-orange-400 to-violet-500 bg-[length:200%_auto] animate-gradient">
+                ECOSYSTEM
+              </span>
+            </h1>
+            
+            <p className="max-w-2xl text-zinc-400 text-lg md:text-xl font-medium leading-relaxed">
+              Explore technical breakthroughs, ecosystem news, and community updates on Stacks—bringing smart contracts to Bitcoin.
+            </p>
+          </motion.div>
+
+          {/* Featured Post */}
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="relative group cursor-pointer"
+          >
+            <div className="absolute -inset-1 bg-gradient-to-r from-violet-600 to-orange-600 rounded-[2rem] blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
+            <div className="relative bg-zinc-900/50 border border-white/10 rounded-[2rem] overflow-hidden flex flex-col lg:flex-row backdrop-blur-sm">
+              <div className="lg:w-1/2 h-80 lg:h-auto overflow-hidden">
+                <img 
+                  src="https://images.unsplash.com/photo-1620321023374-d1a68fbc720d?auto=format&fit=crop&q=80&w=1200" 
+                  alt="Featured" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+                />
+              </div>
+              <div className="lg:w-1/2 p-8 lg:p-16 flex flex-col justify-center">
+                <div className="flex items-center gap-4 mb-6">
+                  <span className="bg-violet-600 text-white text-[10px] font-black px-3 py-1 rounded uppercase tracking-widest">Featured</span>
+                  <span className="text-zinc-500 text-sm font-bold">12 MIN READ</span>
+                </div>
+                <h2 className="text-3xl md:text-5xl font-black mb-6 leading-tight group-hover:text-violet-400 transition-colors">
+                  The Path to Bitcoin <br />Hyper-Scalability
+                </h2>
+                <p className="text-zinc-400 text-lg mb-8 line-clamp-3">
+                  How Stacks is pioneering the Nakamoto release to provide 100% Bitcoin finality and fast blocks, effectively transforming the Bitcoin economy.
+                </p>
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-full bg-violet-500 flex items-center justify-center font-black">ST</div>
+                  <div>
+                    <p className="font-bold text-white">Stacks Core Team</p>
+                    <p className="text-xs text-zinc-500 uppercase tracking-tighter">Core Developers</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </motion.div>
         </div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-500/10 blur-[150px] rounded-full pointer-events-none" />
       </section>
 
-      <Footer />
+      {/* Filter & Grid */}
+      <section className="py-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-8">
+            <div className="flex flex-wrap gap-2">
+              {CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all ${
+                    activeCategory === cat 
+                    ? 'bg-violet-600 text-white shadow-[0_0_20px_rgba(139,92,246,0.4)]' 
+                    : 'bg-white/5 text-zinc-400 hover:bg-white/10 border border-white/5'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+            
+            <div className="relative group">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 group-focus-within:text-violet-400 transition-colors" />
+              <input 
+                type="text" 
+                placeholder="Search articles..."
+                className="bg-zinc-900 border border-white/10 rounded-full py-3 pl-12 pr-6 text-sm focus:outline-none focus:border-violet-500/50 w-full md:w-64 transition-all"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {BLOG_POSTS.map((post, idx) => (
+              <CyberCard key={post.id} post={post} index={idx} />
+            ))}
+            {/* Repeated for visual density */}
+            {BLOG_POSTS.map((post, idx) => (
+              <CyberCard key={`${post.id}-copy`} post={post} index={idx + 3} />
+            ))}
+          </div>
+          
+          <div className="mt-20 flex justify-center">
+            <button className="group relative px-8 py-4 bg-transparent border border-violet-500/30 rounded-xl overflow-hidden">
+              <span className="relative z-10 font-bold uppercase tracking-widest text-sm group-hover:text-black transition-colors duration-300">Load More Articles</span>
+              <div className="absolute inset-0 bg-violet-500 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter */}
+      <section className="py-24 px-6 relative">
+        <div className="max-w-5xl mx-auto bg-gradient-to-br from-violet-900/40 to-black border border-violet-500/30 rounded-[3rem] p-8 md:p-20 text-center relative overflow-hidden">
+          <div className="absolute top-0 right-0 p-10 opacity-10">
+            <Zap className="w-64 h-64 text-white" />
+          </div>
+          <div className="relative z-10">
+            <h2 className="text-4xl md:text-6xl font-black mb-6">DON'T MISS A <span className="text-orange-500">BLOCK.</span></h2>
+            <p className="text-zinc-400 text-lg mb-10 max-w-xl mx-auto">
+              Get the latest Stacks ecosystem updates, technical deep dives, and event invites delivered straight to your inbox.
+            </p>
+            <form className="flex flex-col md:flex-row gap-4 max-w-2xl mx-auto" onSubmit={(e) => e.preventDefault()}>
+              <input 
+                type="email" 
+                placeholder="Enter your email" 
+                className="flex-grow bg-black/50 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-violet-500 transition-all"
+              />
+              <button className="bg-white text-black font-black px-10 py-4 rounded-2xl hover:bg-orange-500 hover:text-white transition-all transform hover:scale-105 active:scale-95">
+                SUBSCRIBE
+              </button>
+            </form>
+            <p className="mt-6 text-zinc-500 text-xs uppercase tracking-widest">Join 50k+ readers staying ahead in the Bitcoin L2 space.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-20 px-6 border-t border-white/5 relative bg-black">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-12 mb-20">
+            <div className="col-span-2">
+              <div className="flex items-center gap-2 mb-6">
+                <Layers className="text-violet-500 w-8 h-8" />
+                <span className="text-2xl font-black text-white">STACKS</span>
+              </div>
+              <p className="text-zinc-500 max-w-xs mb-8">
+                Building the Bitcoin Layer for smart contracts, DeFi, and apps. Secured by Bitcoin.
+              </p>
+              <div className="flex gap-4">
+                {[Twitter, Github, Globe].map((Icon, i) => (
+                  <a key={i} href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-violet-600 transition-colors">
+                    <Icon className="w-5 h-5" />
+                  </a>
+                ))}
+              </div>
+            </div>
+            
+            <div>
+              <h4 className="font-bold mb-6 text-white uppercase tracking-widest text-xs">Platform</h4>
+              <ul className="space-y-4 text-zinc-500 text-sm">
+                <li><a href="#" className="hover:text-white">sBTC</a></li>
+                <li><a href="#" className="hover:text-white">Nakamoto</a></li>
+                <li><a href="#" className="hover:text-white">Clarinet</a></li>
+                <li><a href="#" className="hover:text-white">Documentation</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-bold mb-6 text-white uppercase tracking-widest text-xs">Community</h4>
+              <ul className="space-y-4 text-zinc-500 text-sm">
+                <li><a href="#" className="hover:text-white">Discord</a></li>
+                <li><a href="#" className="hover:text-white">Foundation</a></li>
+                <li><a href="#" className="hover:text-white">Governance</a></li>
+                <li><a href="#" className="hover:text-white">Forum</a></li>
+              </ul>
+            </div>
+
+            <div className="col-span-2">
+              <h4 className="font-bold mb-6 text-white uppercase tracking-widest text-xs">Latest News</h4>
+              <div className="space-y-6">
+                {[1, 2].map((i) => (
+                  <div key={i} className="flex gap-4 group cursor-pointer">
+                    <div className="w-16 h-16 bg-zinc-800 rounded-lg flex-shrink-0" />
+                    <div>
+                      <p className="text-xs font-bold text-violet-400 mb-1 tracking-tighter uppercase">Oct 20, 2023</p>
+                      <p className="text-sm font-bold text-white group-hover:text-violet-400 transition-colors line-clamp-2">Unlocking $1 Trillion of Bitcoin Liquidity</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          
+          <div className="flex flex-col md:flex-row justify-between items-center pt-10 border-t border-white/5 gap-6">
+            <p className="text-zinc-600 text-xs font-medium">© 2023 STACKS FOUNDATION. ALL RIGHTS RESERVED.</p>
+            <div className="flex gap-8 text-xs font-medium text-zinc-600">
+              <a href="#" className="hover:text-white transition-colors">PRIVACY POLICY</a>
+              <a href="#" className="hover:text-white transition-colors">TERMS OF SERVICE</a>
+              <a href="#" className="hover:text-white transition-colors">COOKIE POLICY</a>
+            </div>
+          </div>
+        </div>
+      </footer>
 
       <style jsx global>{`
-        @keyframes scroll {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
+        @keyframes gradient {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
         }
-        .animate-scroll {
-          animation: scroll 30s linear infinite;
-        }
-        .font-outline-2 {
-          -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+        .animate-gradient {
+          background-size: 200% auto;
+          animation: gradient 8s linear infinite;
         }
       `}</style>
-    </main>
+    </div>
+  );
+}
+
+/** 
+ * SENIOR REACT DEVELOPER NOTES:
+ * - Layout: "Cyber-Corporate Hybrid" chosen for Stacks (mixing financial reliability of Bitcoin with futuristic L2 tech).
+ * - Interactive elements: Framer Motion for scroll reveals, hover states, and smooth transitions.
+ * - Performance: High-res images from Unsplash, mobile-first responsiveness.
+ * - Visuals: Custom grid pattern, heavy usage of gradients and glow effects to match "Bitcoin Layer 2" aesthetics.
+ */"use client";
+
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { 
+  ArrowRight, 
+  Menu, 
+  X, 
+  Zap, 
+  Layers, 
+  Cpu, 
+  Globe, 
+  ChevronRight, 
+  Search, 
+  Github, 
+  Twitter, 
+  ExternalLink,
+  Bitcoin
+} from 'lucide-react';
+
+const CATEGORIES = ["All", "Ecosystem", "Engineering", "Community", "Staking", "DeFi"];
+
+const BLOG_POSTS = [
+  {
+    id: 1,
+    title: "Nakamoto Release: The Next Evolution of Bitcoin L2",
+    excerpt: "Exploring the technical architecture behind the fastest Stacks update yet, bringing sub-second blocks to Bitcoin.",
+    category: "Engineering",
+    date: "Oct 24, 2023",
+    image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&q=80&w=800",
+    author: "Muneeb Ali"
+  },
+  {
+    id: 2,
+    title: "The Rise of sBTC: Trustless Bitcoin on Stacks",
+    excerpt: "How sBTC unlocks $1T in Bitcoin liquidity for decentralized applications without compromising on security.",
+    category: "Ecosystem",
+    date: "Oct 12, 2023",
+    image: "https://images.unsplash.com/photo-1640344799825-306764835695?auto=format&fit=crop&q=80&w=800",
+    author: "Stacks Foundation"
+  },
+  {
+    id: 3,
+    title: "Building the Future of Bitcoin DeFi",
+    excerpt: "A deep dive into the projects building lending protocols, DEXs, and stablecoins on the leading L2.",
+    category: "DeFi",
+    date: "Sep 28, 2023",
+    image: "https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&q=80&w=800",
+    author: "Stacks Ecosystem"
+  }
+];
+
+const Navbar = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-black/80 backdrop-blur-xl border-b border-violet-500/20 py-4' : 'bg-transparent py-6'}`}>
+      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+        <div className="flex items-center gap-2 group cursor-pointer">
+          <div className="w-10 h-10 bg-gradient-to-br from-violet-600 to-orange-500 rounded-lg flex items-center justify-center rotate-3 group-hover:rotate-12 transition-transform">
+            <Layers className="text-white w-6 h-6" />
+          </div>
+          <span className="text-2xl font-black tracking-tighter text-white">STACKS <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-orange-400">BLOG</span></span>
+        </div>
+
+        <div className="hidden md:flex items-center gap-8">
+          {["Ecosystem", "Developers", "Learn", "Events"].map((item) => (
+            <a key={item} href="#" className="text-sm font-medium text-zinc-400 hover:text-violet-400 transition-colors uppercase tracking-widest">{item}</a>
+          ))}
+          <button className="px-5 py-2 bg-white text-black font-bold rounded-full hover:bg-orange-500 hover:text-white transition-all transform hover:scale-105 active:scale-95">
+            LAUNCH APP
+          </button>
+        </div>
+
+        <button className="md:hidden text-white" onClick={() => setIsOpen(!isOpen)}>
+          {isOpen ? <X /> : <Menu />}
+        </button>
+      </div>
+
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div 
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="absolute top-full left-0 w-full bg-black border-b border-violet-500/20 p-6 flex flex-col gap-6 md:hidden"
+          >
+            {["Ecosystem", "Developers", "Learn", "Events"].map((item) => (
+              <a key={item} href="#" className="text-lg font-bold text-white">{item}</a>
+            ))}
+            <button className="w-full py-4 bg-violet-600 text-white font-bold rounded-xl">GET STARTED</button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </nav>
+  );
+};
+
+const CyberCard = ({ post, index }: { post: typeof BLOG_POSTS[0], index: number }) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1 }}
+      className="group relative"
+    >
+      <div className="absolute -inset-0.5 bg-gradient-to-r from-violet-600 to-orange-600 rounded-2xl blur opacity-20 group-hover:opacity-100 transition duration-500"></div>
+      <div className="relative bg-zinc-950 rounded-2xl overflow-hidden border border-white/10 h-full flex flex-col">
+        <div className="relative h-56 overflow-hidden">
+          <img 
+            src={post.image} 
+            alt={post.title}
+            className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+          />
+          <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
+            <span className="text-xs font-bold text-violet-400 uppercase tracking-widest">{post.category}</span>
+          </div>
+        </div>
+        
+        <div className="p-6 flex-grow flex flex-col">
+          <div className="flex items-center gap-2 text-zinc-500 text-xs mb-3 font-medium">
+            <span className="text-orange-500/80"># {post.author}</span>
+            <span>•</span>
+            <span>{post.date}</span>
+          </div>
+          <h3 className="text-xl font-bold text-white mb-3 group-hover:text-violet-400 transition-colors leading-tight">
+            {post.title}
+          </h3>
+          <p className="text-zinc-400 text-sm mb-6 line-clamp-3">
+            {post.excerpt}
+          </p>
+          <div className="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
+            <span className="text-xs font-black text-white group-hover:tracking-widest transition-all">READ MORE</span>
+            <ArrowRight className="w-4 h-4 text-violet-500 group-hover:translate-x-2 transition-transform" />
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+const GridPattern = () => (
+  <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none" 
+    style={{ backgroundImage: `radial-gradient(#8b5cf6 1px, transparent 1px)`, backgroundSize: '40px 40px' }}>
+  </div>
+);
+
+export default function StacksBlogPage() {
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  return (
+    <div className="min-h-screen bg-zinc-950 text-white selection:bg-violet-500/30 font-sans overflow-x-hidden">
+      <Navbar />
+      
+      {/* Hero Section */}
+      <section className="relative pt-32 pb-20 px-6 overflow-hidden">
+        <GridPattern />
+        
+        {/* Ambient Glows */}
+        <div className="absolute top-0 -left-20 w-[500px] h-[500px] bg-violet-600/20 blur-[120px] rounded-full"></div>
+        <div className="absolute bottom-0 -right-20 w-[500px] h-[500px] bg-orange-600/10 blur-[120px] rounded-full"></div>
+
+        <div className="max-w-7xl mx-auto relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="flex flex-col items-center text-center mb-16"
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 backdrop-blur-md">
+              <Bitcoin className="w-4 h-4 text-orange-500" />
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-300">The Premier Bitcoin L2</span>
+            </div>
+            
+            <h1 className="text-5xl md:text-8xl font-black mb-8 tracking-tighter leading-[0.9]">
+              INSIGHTS FROM THE <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-500 via-orange-400 to-violet-500 bg-[length:200%_auto] animate-gradient">
+                ECOSYSTEM
+              </span>
+            </h1>
+            
+            <p className="max-w-2xl text-zinc-400 text-lg md:text-xl font-medium leading-relaxed">
+              Explore technical breakthroughs, ecosystem news, and community updates on Stacks—bringing smart contracts to Bitcoin.
+            </p>
+          </motion.div>
+
+          {/* Featured Post */}
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="relative group cursor-pointer"
+          >
+            <div className="absolute -inset-1 bg-gradient-to-r from-violet-600 to-orange-600 rounded-[2rem] blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
+            <div className="relative bg-zinc-900/50 border border-white/10 rounded-[2rem] overflow-hidden flex flex-col lg:flex-row backdrop-blur-sm">
+              <div className="lg:w-1/2 h-80 lg:h-auto overflow-hidden">
+                <img 
+                  src="https://images.unsplash.com/photo-1620321023374-d1a68fbc720d?auto=format&fit=crop&q=80&w=1200" 
+                  alt="Featured" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+                />
+              </div>
+              <div className="lg:w-1/2 p-8 lg:p-16 flex flex-col justify-center">
+                <div className="flex items-center gap-4 mb-6">
+                  <span className="bg-violet-600 text-white text-[10px] font-black px-3 py-1 rounded uppercase tracking-widest">Featured</span>
+                  <span className="text-zinc-500 text-sm font-bold">12 MIN READ</span>
+                </div>
+                <h2 className="text-3xl md:text-5xl font-black mb-6 leading-tight group-hover:text-violet-400 transition-colors">
+                  The Path to Bitcoin <br />Hyper-Scalability
+                </h2>
+                <p className="text-zinc-400 text-lg mb-8 line-clamp-3">
+                  How Stacks is pioneering the Nakamoto release to provide 100% Bitcoin finality and fast blocks, effectively transforming the Bitcoin economy.
+                </p>
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-full bg-violet-500 flex items-center justify-center font-black">ST</div>
+                  <div>
+                    <p className="font-bold text-white">Stacks Core Team</p>
+                    <p className="text-xs text-zinc-500 uppercase tracking-tighter">Core Developers</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Filter & Grid */}
+      <section className="py-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-8">
+            <div className="flex flex-wrap gap-2">
+              {CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all ${
+                    activeCategory === cat 
+                    ? 'bg-violet-600 text-white shadow-[0_0_20px_rgba(139,92,246,0.4)]' 
+                    : 'bg-white/5 text-zinc-400 hover:bg-white/10 border border-white/5'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+            
+            <div className="relative group">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 group-focus-within:text-violet-400 transition-colors" />
+              <input 
+                type="text" 
+                placeholder="Search articles..."
+                className="bg-zinc-900 border border-white/10 rounded-full py-3 pl-12 pr-6 text-sm focus:outline-none focus:border-violet-500/50 w-full md:w-64 transition-all"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {BLOG_POSTS.map((post, idx) => (
+              <CyberCard key={post.id} post={post} index={idx} />
+            ))}
+            {/* Repeated for visual density */}
+            {BLOG_POSTS.map((post, idx) => (
+              <CyberCard key={`${post.id}-copy`} post={post} index={idx + 3} />
+            ))}
+          </div>
+          
+          <div className="mt-20 flex justify-center">
+            <button className="group relative px-8 py-4 bg-transparent border border-violet-500/30 rounded-xl overflow-hidden">
+              <span className="relative z-10 font-bold uppercase tracking-widest text-sm group-hover:text-black transition-colors duration-300">Load More Articles</span>
+              <div className="absolute inset-0 bg-violet-500 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter */}
+      <section className="py-24 px-6 relative">
+        <div className="max-w-5xl mx-auto bg-gradient-to-br from-violet-900/40 to-black border border-violet-500/30 rounded-[3rem] p-8 md:p-20 text-center relative overflow-hidden">
+          <div className="absolute top-0 right-0 p-10 opacity-10">
+            <Zap className="w-64 h-64 text-white" />
+          </div>
+          <div className="relative z-10">
+            <h2 className="text-4xl md:text-6xl font-black mb-6">DON'T MISS A <span className="text-orange-500">BLOCK.</span></h2>
+            <p className="text-zinc-400 text-lg mb-10 max-w-xl mx-auto">
+              Get the latest Stacks ecosystem updates, technical deep dives, and event invites delivered straight to your inbox.
+            </p>
+            <form className="flex flex-col md:flex-row gap-4 max-w-2xl mx-auto" onSubmit={(e) => e.preventDefault()}>
+              <input 
+                type="email" 
+                placeholder="Enter your email" 
+                className="flex-grow bg-black/50 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-violet-500 transition-all"
+              />
+              <button className="bg-white text-black font-black px-10 py-4 rounded-2xl hover:bg-orange-500 hover:text-white transition-all transform hover:scale-105 active:scale-95">
+                SUBSCRIBE
+              </button>
+            </form>
+            <p className="mt-6 text-zinc-500 text-xs uppercase tracking-widest">Join 50k+ readers staying ahead in the Bitcoin L2 space.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-20 px-6 border-t border-white/5 relative bg-black">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-12 mb-20">
+            <div className="col-span-2">
+              <div className="flex items-center gap-2 mb-6">
+                <Layers className="text-violet-500 w-8 h-8" />
+                <span className="text-2xl font-black text-white">STACKS</span>
+              </div>
+              <p className="text-zinc-500 max-w-xs mb-8">
+                Building the Bitcoin Layer for smart contracts, DeFi, and apps. Secured by Bitcoin.
+              </p>
+              <div className="flex gap-4">
+                {[Twitter, Github, Globe].map((Icon, i) => (
+                  <a key={i} href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-violet-600 transition-colors">
+                    <Icon className="w-5 h-5" />
+                  </a>
+                ))}
+              </div>
+            </div>
+            
+            <div>
+              <h4 className="font-bold mb-6 text-white uppercase tracking-widest text-xs">Platform</h4>
+              <ul className="space-y-4 text-zinc-500 text-sm">
+                <li><a href="#" className="hover:text-white">sBTC</a></li>
+                <li><a href="#" className="hover:text-white">Nakamoto</a></li>
+                <li><a href="#" className="hover:text-white">Clarinet</a></li>
+                <li><a href="#" className="hover:text-white">Documentation</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-bold mb-6 text-white uppercase tracking-widest text-xs">Community</h4>
+              <ul className="space-y-4 text-zinc-500 text-sm">
+                <li><a href="#" className="hover:text-white">Discord</a></li>
+                <li><a href="#" className="hover:text-white">Foundation</a></li>
+                <li><a href="#" className="hover:text-white">Governance</a></li>
+                <li><a href="#" className="hover:text-white">Forum</a></li>
+              </ul>
+            </div>
+
+            <div className="col-span-2">
+              <h4 className="font-bold mb-6 text-white uppercase tracking-widest text-xs">Latest News</h4>
+              <div className="space-y-6">
+                {[1, 2].map((i) => (
+                  <div key={i} className="flex gap-4 group cursor-pointer">
+                    <div className="w-16 h-16 bg-zinc-800 rounded-lg flex-shrink-0" />
+                    <div>
+                      <p className="text-xs font-bold text-violet-400 mb-1 tracking-tighter uppercase">Oct 20, 2023</p>
+                      <p className="text-sm font-bold text-white group-hover:text-violet-400 transition-colors line-clamp-2">Unlocking $1 Trillion of Bitcoin Liquidity</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          
+          <div className="flex flex-col md:flex-row justify-between items-center pt-10 border-t border-white/5 gap-6">
+            <p className="text-zinc-600 text-xs font-medium">© 2023 STACKS FOUNDATION. ALL RIGHTS RESERVED.</p>
+            <div className="flex gap-8 text-xs font-medium text-zinc-600">
+              <a href="#" className="hover:text-white transition-colors">PRIVACY POLICY</a>
+              <a href="#" className="hover:text-white transition-colors">TERMS OF SERVICE</a>
+              <a href="#" className="hover:text-white transition-colors">COOKIE POLICY</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <style jsx global>{`
+        @keyframes gradient {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+        .animate-gradient {
+          background-size: 200% auto;
+          animation: gradient 8s linear infinite;
+        }
+      `}</style>
+    </div>
   );
 }
